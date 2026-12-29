@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.webp binary
+*.png binary
+briefs.json -text
+venues.json -text
