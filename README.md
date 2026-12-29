@@ -1,5 +1,7 @@
 # Gather
 
+[Open Gather on Netlify](https://gather-boston.netlify.app/)
+
 A venue finder for five sample events and 25 fictional Boston venues. Pick a brief to see up to five ranked options. Open a venue for the room list and an itemized estimate, or select **Compare** on two or three venues to see them side by side.
 
 [Desktop comparison](docs/desktop-compare.webp) · [Mobile results](docs/mobile.webp) · [Mobile comparison](docs/mobile-compare.webp) · [Implementation plan](IMPLEMENTATION_PLAN.md)
@@ -92,7 +94,11 @@ npm run test:e2e
 
 Vitest checks filtering, ranking, rounding, malformed input and the full ordered quotes for every sample. Playwright starts the production server on port 3180 and tests the API, all five briefs, cost details, comparison, filtering and retry at desktop and phone viewports. Set `PLAYWRIGHT_CHANNEL=chrome` to use an existing Chrome installation. Set `PLAYWRIGHT_BASE_URL` to an HTTPS deployment to run against it instead.
 
+All 41 Vitest checks passed. All 14 Playwright checks passed locally and against the public deployment. Across the five sample briefs, the deployed API returned the same 22 ranked matches as the local build. The browser checks include a regression test for the Netlify badge overlapping comparison controls. Mobile verification used Chrome emulation.
+
 ## Deployment
+
+Netlify builds from [`main`](https://github.com/McCree0919/gather/tree/main) on each push. Production is public. Non-production deployments require Netlify team sign-in. The build uses Node.js 24 and deploys the dynamic match endpoint as a Netlify function.
 
 For [Netlify’s Next.js integration](https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/), import this GitHub repository with `main` as the production branch, the repository root as the base, `npm run build` as the build command and `.next` as the publish directory. Keep the managed adapter enabled to serve the dynamic POST route. Static export would lose the API. No custom domain or environment secrets are required.
 
@@ -103,3 +109,5 @@ Codex assisted with the design, implementation, test cases, independent code rev
 ## Limitations and next steps
 
 The UI uses sample briefs and keeps selections in memory. The API also accepts custom briefs in the documented format. This demo provides no live availability, bookings or guaranteed quotes. Next improvements would be an editable brief, shareable shortlists and verified room-level amenities and fees.
+
+The build logs include a deprecation warning for ESLint 9. The React, import and JSX accessibility lint plugins in this lockfile still list 9 as their latest supported major. Upgrade the development tooling together when their peer requirements permit it.

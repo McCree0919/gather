@@ -6,7 +6,7 @@
 |---|---|
 | Project | Gather |
 | Version | 1.0 |
-| Status | Approved · In development |
+| Status | Deployed · Public production, team-only previews |
 | Framework | Next.js + TypeScript |
 | Source control | GitHub |
 | Hosting | Netlify |
@@ -833,11 +833,11 @@ Resolve these values before publishing.
 - [x] Inspect existing remote branches and history.
 - [x] Initialize or connect the repository as appropriate.
 - [x] Configure `.gitignore`.
-- [ ] Review staged changes.
-- [ ] Create meaningful commits.
-- [ ] Push the tested application.
-- [ ] Verify the remote commit SHA.
-- [ ] Record the final repository URL.
+- [x] Review staged changes.
+- [x] Create meaningful commits.
+- [x] Push the tested application.
+- [x] Verify the remote commit SHA.
+- [x] Record the final repository URL.
 
 If the repository does not exist, resolve the intended name
 and visibility with the owner before creating it.
@@ -904,12 +904,12 @@ working production API and automatic deployments from GitHub.
 |---|---|
 | Hosting provider | Netlify |
 | Source provider | GitHub |
-| Repository | Confirmed project repository |
-| Production branch | Confirmed production branch |
+| Repository | McCree0919/gather |
+| Production branch | main |
 | Framework | Next.js |
 | Build command | `npm run build` |
 | Publish directory | `.next` |
-| Node.js version | Match verified local environment |
+| Node.js version | 24 (from .nvmrc) |
 | Runtime environment variables | None expected |
 | Custom domain | Out of scope unless requested |
 
@@ -961,17 +961,17 @@ Live verification
 
 - [x] Verify the intended Netlify account and team.
 - [x] Check for an existing Netlify project.
-- [ ] Connect the GitHub repository.
-- [ ] Configure the production branch.
-- [ ] Verify framework detection.
-- [ ] Verify build settings.
-- [ ] Confirm compatible Node.js version.
-- [ ] Enable Git-based continuous deployment.
-- [ ] Verify deploy previews where applicable.
-- [ ] Trigger or monitor the initial deployment.
-- [ ] Inspect build logs.
-- [ ] Resolve deployment errors.
-- [ ] Record the production URL.
+- [x] Connect the GitHub repository.
+- [x] Configure the production branch.
+- [x] Verify framework detection.
+- [x] Verify build settings.
+- [x] Confirm compatible Node.js version.
+- [x] Enable Git-based continuous deployment.
+- No pull request was opened for this initial release. Preview builds were not exercised.
+- [x] Trigger or monitor the initial deployment.
+- [x] Inspect build logs.
+- The production build completed without errors. ESLint 9 printed a development dependency deprecation warning.
+- [x] Record the production URL.
 
 Avoid introducing paid services or upgrading account plans
 without authorization.
@@ -983,19 +983,19 @@ application works in production.
 
 Verify the deployed application directly.
 
-- [ ] Production HTTPS URL is accessible.
-- [ ] Homepage loads correctly.
-- [ ] Styles and imagery load correctly.
-- [ ] POST /api/match works in production.
-- [ ] All five briefs return expected results.
-- [ ] Invalid requests return appropriate errors.
-- [ ] Pricing matches local calculations.
-- [ ] Three-venue comparison works.
-- [ ] Desktop layout is correct.
-- [ ] Mobile layout is correct.
-- [ ] Page refresh works.
-- [ ] No unresolved function errors.
-- [ ] Deployed commit matches the intended GitHub commit.
+- [x] Production HTTPS URL is accessible without sign-in.
+- [x] Homepage loads correctly.
+- [x] Styles and imagery load correctly.
+- [x] POST /api/match works in production.
+- [x] All five briefs return expected results.
+- [x] Invalid requests return appropriate errors.
+- [x] Pricing matches local calculations.
+- [x] Three-venue comparison works.
+- [x] Desktop layout is correct.
+- [x] Mobile layout is correct.
+- [x] Page refresh works.
+- [x] No unresolved function errors.
+- [x] Deployed commit matches the intended GitHub commit.
 
 ### 15.5 Deployment references
 
@@ -1155,30 +1155,30 @@ work is justified.
 - [x] Complete README.
 - [x] Review repository contents.
 - [x] Verify .gitignore.
-- [ ] Review staged changes.
-- [ ] Commit implementation.
-- [ ] Push to GitHub.
-- [ ] Verify remote repository.
+- [x] Review staged changes.
+- [x] Commit implementation.
+- [x] Push to GitHub.
+- [x] Verify remote repository.
 
 ### Phase 8 — Netlify deployment
 
-- [ ] Connect GitHub repository.
-- [ ] Configure deployment.
-- [ ] Deploy application.
-- [ ] Inspect deployment logs.
-- [ ] Verify live API.
-- [ ] Verify live desktop interface.
-- [ ] Verify live mobile interface.
-- [ ] Record production URL.
+- [x] Connect GitHub repository.
+- [x] Configure deployment.
+- [x] Deploy application.
+- [x] Inspect deployment logs.
+- [x] Verify live API.
+- [x] Verify live desktop interface.
+- [x] Verify live mobile interface.
+- [x] Record production URL.
 
 ### Phase 9 — Final delivery
 
-- [ ] Update README with verified live URL.
-- [ ] Verify final deployed commit.
-- [ ] Prepare clean source archive.
-- [ ] Verify archive contents.
-- [ ] Document outstanding limitations.
-- [ ] Provide final verification report.
+- [x] Update README with verified live URL.
+- [x] Verify the deployed application commit against GitHub.
+- [x] Prepare clean source archive.
+- [x] Verify archive contents.
+- [x] Document outstanding limitations.
+- [x] Provide final verification report in Section 19.
 
 ---
 
@@ -1225,13 +1225,13 @@ have been satisfied.
 
 ### Delivery acceptance
 
-- [ ] Source code is available on GitHub.
-- [ ] Repository contains complete setup documentation.
-- [ ] Netlify production deployment is successful.
-- [ ] Live API functionality is verified.
-- [ ] Git-based continuous deployment is configured.
-- [ ] Final repository and production URLs are documented.
-- [ ] Any unfinished work is explicitly reported.
+- [x] Source code is available on GitHub.
+- [x] Repository contains complete setup documentation.
+- [x] Netlify production deployment is successful.
+- [x] Live API functionality is verified.
+- [x] Git-based continuous deployment is configured.
+- [x] Final repository and production URLs are documented.
+- [x] Any unfinished work is explicitly reported.
 
 ---
 
@@ -1253,28 +1253,28 @@ The implementing agent should provide:
 12. Verification summary.
 13. Known limitations and unfinished items.
 
-### Final report template
+### Release verification
 
 | Verification | Result |
 |---|---|
-| Automated tests | 41 Vitest and 12 Playwright checks passed locally |
+| Automated tests | 41 Vitest checks passed locally. The 14 Playwright checks passed against both the local build and the public site. |
 | Lint | Passed |
 | TypeScript | Passed |
 | Production build | Passed |
 | Desktop verification | Passed at 1440, 1280 and 768 px |
 | Mobile verification | Passed at 390 and 320 px in Chrome emulation |
-| GitHub push | Pending |
-| Netlify deployment | Pending |
-| Live API verification | Pending |
+| GitHub push | Verified on main. The application commit below was automatically built and published by Netlify. |
+| Netlify deployment | Published via GitHub with Next.js Runtime 5.16.13 |
+| Live API verification | All 22 ranked matches across five briefs were identical to local responses. Invalid JSON and reversed ranges returned 400. An impossible headcount returned 200 with no matches. |
 
 | Resource | Value |
 |---|---|
 | GitHub repository | https://github.com/McCree0919/gather |
-| Final commit | TBD |
-| Live application | TBD |
-| Source archive | TBD |
+| Application commit | [3c1e1fb](https://github.com/McCree0919/gather/commit/3c1e1fb33e9a37780f5e378d2d6068fcb372922e) |
+| Live application | https://gather-boston.netlify.app/ |
+| Source archive | gather.zip, generated with git archive from the release commit |
 
-Do not mark incomplete or unverified items as passed.
+Production is public. Netlify team sign-in is required for non-production deployments. The first public check identified a hosting badge that covered the Compare button. Gather now leaves room for the badge and checks that both comparison controls remain reachable at five widths. See the [README](README.md) for assumptions, tests and remaining limitations.
 
 ---
 
