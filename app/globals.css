@@ -118,10 +118,30 @@ h1 em { font-weight: 400; color: var(--coral); }
 .list .tags { margin: 12px 0; }
 .credits { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 13px; margin-top: 58px; border-top: 1px solid var(--line); padding-block: 22px 34px; }
 
+/* Keep the last result and the comparison controls clear of Netlify's floating badge. */
+html:has(#nl-badge-frame, #nl-hud-frame) { --host-inset: 68px; }
+html:has(.tray) { --tray-height: 108px; }
+html { scroll-padding-bottom: calc(var(--host-inset, 0px) + var(--tray-height, 0px)); }
+body { padding-bottom: calc(var(--host-inset, 0px) + var(--tray-height, 0px)); }
+
 /* Compare tray and detail sheets */
-body:has(.tray) { padding-bottom: 105px; }
-html:has(.tray) { scroll-padding-bottom: 108px; }
-.tray { position: fixed; bottom: 0; inset-inline: 0; z-index: 5; background: var(--ink); color: white; box-shadow: 0 -6px 24px #19160914; padding: 15px 0 calc(15px + env(safe-area-inset-bottom)); }
+.tray {
+  --gutter: 15px;
+  position: fixed;
+  bottom: 0;
+  inset-inline: 0;
+  z-index: 5;
+  background: var(--ink);
+  color: white;
+  box-shadow: 0 -6px 24px #19160914;
+  padding-block: var(--gutter) calc(var(--gutter) + max(var(--host-inset, 0px), env(safe-area-inset-bottom)));
+}
+@media (min-width: 1024px) {
+  html:has(#nl-badge-frame):not(:has(#nl-hud-frame)) .tray {
+    --host-inset: 0px;
+    padding-right: 196px;
+  }
+}
 .tray .wrap { gap: 23px; }
 .thumbs { gap: 12px; }
 .thumbs button { position: relative; }
@@ -262,7 +282,7 @@ html:has(.tray) { scroll-padding-bottom: 108px; }
   .info-scroll { --pad: 20px; font-size: 14px; }
   .info h2 { font-size: 30px; }
   .info .close { top: 9px; right: 9px; }
-  .tray { padding-top: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .tray { --gutter: 12px; }
   .tray .wrap { gap: 11px; }
   .tray-count { gap: 2px; }
   .tray-count strong { font-size: 14px; }

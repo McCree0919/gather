@@ -148,6 +148,48 @@ test("recover from a failed match request", async ({ page }) => {
   await expect(page.getByRole("article")).toHaveCount(5);
 });
 
+test("the Netlify badge leaves both comparison controls reachable", async ({ page }) => {
+  await page.goto("/");
+  for (const name of ["Somerville Brewing Hall", "Harvard Square Wine Cellar", "The Gallery on Tremont"]) {
+    await page.getByRole("button", { name: "Compare " + name, exact: true }).click();
+  }
+
+  // Only emulate the host's overlay on loopback. Remote hosts may omit it.
+  await page.evaluate(() => {
+    if (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) return;
+    const frame = document.createElement("iframe");
+    frame.id = "nl-badge-frame";
+    frame.title = "Powered by Netlify";
+    frame.style.cssText = "position:fixed;right:0;bottom:0;width:196px;height:64px;border:0;z-index:2147483647";
+    document.body.append(frame);
+  });
+
+  const tray = page.getByRole("complementary", { name: "Selected venues" });
+  const compare = tray.getByRole("button", { name: "Compare venues" });
+  const clear = tray.getByRole("button", { name: "Clear all" });
+  const dialog = page.getByRole("dialog", { name: "Compare venues" });
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const control of [compare, clear]) {
+      await expect(control).toBeInViewport({ ratio: 1 });
+      const overlaps = await control.evaluate(button => {
+        const badge = document.querySelector("#nl-badge-frame")?.getBoundingClientRect();
+        if (!badge?.width || !badge.height) return false;
+        const box = button.getBoundingClientRect();
+        return box.left < badge.right && box.right > badge.left &&
+          box.top < badge.bottom && box.bottom > badge.top;
+      });
+      expect(overlaps, `Badge covers ${control} at ${width}px`).toBe(false);
+    }
+    await compare.click();
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+  }
+  await clear.click();
+  await expect(tray).toBeHidden();
+});
+
 test("event summary stays readable on narrow phones and tablets", async ({ page }) => {
   await page.goto("/");
   for (const width of [320, 768]) {
